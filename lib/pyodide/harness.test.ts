@@ -34,3 +34,17 @@ test("inner order still matters for other problems", () => {
   const cases = [{ input: { nums: [1, 2] }, expected: [[1, 2], [2, 1]] }];
   expect(run(code, cases, "permute")).toEqual([false]);
 });
+
+test("in-place problems are judged on the mutated argument", () => {
+  const code = `class Solution:
+    def rotate(self, matrix: List[List[int]]) -> None:
+        matrix.reverse()
+        for i in range(len(matrix)):
+            for j in range(i):
+                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]`;
+  const cases = [
+    { input: { matrix: [[1, 2], [3, 4]] }, expected: [[3, 1], [4, 2]] },
+    { input: { matrix: [[1, 2], [3, 4]] }, expected: [[1, 2], [3, 4]] },
+  ];
+  expect(run(code, cases, "rotate")).toEqual([true, false]);
+});

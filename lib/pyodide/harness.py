@@ -281,6 +281,12 @@ def _serialize_actual(raw_actual, method, kwargs, raw_input, list_key, tree_key,
         return []
     if raw_actual is None and any(k == "lists" for k in raw_input):
         return []
+    if raw_actual is None and return_ann in (None, "None"):
+        # In-place problems (Rotate Image, Set Matrix Zeroes, Surrounded
+        # Regions) return nothing and are judged on the mutated argument.
+        mutated = next((v for v in kwargs.values() if isinstance(v, list)), None)
+        if mutated is not None:
+            return mutated
     return _convert_output(raw_actual, expected)
 
 
